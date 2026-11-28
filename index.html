@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="cat-icons.js?v=1"></script>
-<link rel="stylesheet" href="theme.css?v=20261116-icons2">
-<link rel="stylesheet" href="hero-banner.css?v=20261128-bf2">
+<link rel="stylesheet" href="theme.css?v=20261128-v2">
+<link rel="stylesheet" href="hero-banner.css?v=20261128-v2">
 <link rel="stylesheet" href="wa-cta.css?v=20261128-wa2">
 <meta name="build" content="hero-slider-2026-11-16">
 </head>
@@ -61,16 +61,45 @@
 </section>
 
 <section class="tp-sec" aria-labelledby="bsH">
-  <div class="tp-sec-head"><h2 id="bsH">Bestsellers</h2><a href="products.html">See all</a></div>
+  <div class="tp-sec-head"><h2 id="bsH">Trending now</h2><a href="products.html">See all</a></div>
   <div class="tp-grid" id="grid">
     <div class="tp-skel"></div><div class="tp-skel"></div><div class="tp-skel"></div><div class="tp-skel"></div>
   </div>
+</section>
+
+<section class="tp-sec" id="tilesSec" aria-labelledby="tilesH" hidden>
+  <div class="tp-sec-head"><h2 id="tilesH">Shop by category</h2><a href="products.html">See all</a></div>
+  <div class="tp-tiles" id="tiles"></div>
+</section>
+
+<section class="tp-sec" id="moreSec" aria-labelledby="moreH" hidden>
+  <div class="tp-sec-head"><h2 id="moreH">More to explore</h2><a href="products.html">See all</a></div>
+  <div class="tp-rail" id="rail"></div>
+</section>
+
+<section class="tp-sec" aria-labelledby="howH">
+  <div class="tp-sec-head"><h2 id="howH">How it works</h2></div>
+  <ol class="tp-steps">
+    <li><span class="n">1</span><div><b>Pick what you like</b><p>Browse perfumes, watches, shades and more.</p></div></li>
+    <li><span class="n">2</span><div><b>Ask us on WhatsApp</b><p>Tap the green button for the price and details.</p></div></li>
+    <li><span class="n">3</span><div><b>We deliver it</b><p>Your order is packed and sent to your door.</p></div></li>
+  </ol>
 </section>
 
 <a class="tp-help" id="helpBox" href="https://wa.me/919574442073?text=Hi%2C%20I%20am%20looking%20for%20a%20product.%20Can%20you%20help%3F" target="_blank" rel="noopener">
   <span class="tp-help-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg></span>
   <span><strong>Can't find it? Ask us.</strong><span>Send a photo on WhatsApp, we'll find the match.</span></span>
 </a>
+
+<section class="tp-sec" aria-labelledby="faqH">
+  <div class="tp-sec-head"><h2 id="faqH">Quick answers</h2></div>
+  <div class="tp-faq">
+    <details><summary>How do I get the price?</summary><p>Tap <b>Ask us on WhatsApp</b> on any product. We reply with the price and all the details.</p></details>
+    <details><summary>Are the products genuine?</summary><p>Yes. We sell genuine accessories from brands you trust. Ask us anything about a product before you order.</p></details>
+    <details><summary>How long does delivery take?</summary><p>We deliver all over India, usually in 3 to 7 days. Orders are dispatched within 24 hours.</p></details>
+    <details><summary>Can I return something?</summary><p>Yes, there is a 7 day return. Message us on WhatsApp and we will help.</p></details>
+  </div>
+</section>
 
 <footer class="tp-foot">
   <div class="tp-foot-in">
@@ -192,7 +221,7 @@ function slideHtml(c, items, i, total) {
   const link = 'products.html?category=' + encodeURIComponent(c.category);
   const img = (p, cls) => p ? `<a class="${cls}" href="product.html?id=${encodeURIComponent(p.id)}" tabindex="${cls === 'hb-main' ? 0 : -1}"><img src="${esc(p.image)}" alt="${esc(p.name)}" ${i === 0 ? '' : 'loading="lazy"'} onerror="this.style.opacity=0"></a>` : '';
   return `<article class="hb-slide ${k.cls}${i === 0 ? ' on' : ''}" aria-label="${i + 1} of ${total}">
-    <div class="hb-word" aria-hidden="true">${esc(c.category)}</div>
+    <div class="hb-word" style="--wl:${Math.max(3, String(c.category).length)}" aria-hidden="true">${esc(c.category)}</div>
     <div class="hb-copy">
       <span class="hb-eyebrow">${String(i + 1).padStart(2, '0')} · ${esc(c.category)}</span>
       <h2>${esc(k.title)}</h2>
@@ -251,7 +280,7 @@ function bfSlideHtml(items, total) {
   const card = (it, cls) => it ? `<a class="${cls}" href="product.html?id=${encodeURIComponent(it.p.id)}" tabindex="${cls === 'hb-main' ? 0 : -1}"><img src="${esc(it.p.image)}" alt="${esc(it.p.name)}" onerror="this.style.opacity=0"><span class="hb-chip">${esc(it.label)}</span></a>` : '';
   const wa = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(BF.waText);
   return `<article class="hb-slide t-bf on" aria-label="1 of ${total}">
-    <div class="hb-word" aria-hidden="true">SALE</div>
+    <div class="hb-word" style="--wl:4" aria-hidden="true">SALE</div>
     <div class="hb-copy">
       <span class="hb-eyebrow">${esc(BF.eyebrow)}</span>
       <h2 class="bf-h"><span class="bf-l1">${esc(BF.line1)}</span><span class="bf-l2">${esc(BF.line2)}</span></h2>
@@ -299,28 +328,43 @@ async function loadCats() {
 }
 
 /* ---------- bestsellers ---------- */
-async function loadProducts() {
-  const grid = $('grid');
-  try {
-    const d = await getJSON('get_products.php?page=1');
-    const items = d.success ? (d.products || []) : [];
-    if (!items.length) { grid.innerHTML = '<div class="tp-empty">Products will appear here soon.</div>'; return null; }
-    grid.innerHTML = items.slice(0, 8).map(p => `
+const cardHtml = (p) => `
       <div class="tp-card">
         <a class="tp-card-link" href="product.html?id=${encodeURIComponent(p.id)}">
           <div class="tp-card-img"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.opacity=0"></div>
           <div class="tp-card-name">${esc(p.name)}</div>
         </a>
         <a class="wa-cta" href="${waLink(p)}" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp about ${esc(p.name)}">${waCtaInner()}</a>
-      </div>`).join('');
+      </div>`;
+async function loadProducts() {
+  const grid = $('grid');
+  try {
+    const d = await getJSON('get_products.php?page=1');
+    const items = d.success ? (d.products || []) : [];
+    if (!items.length) { grid.innerHTML = '<div class="tp-empty">Products will appear here soon.</div>'; return null; }
+    grid.innerHTML = items.slice(0, 8).map(cardHtml).join('');
+    const more = items.slice(8, 20);
+    if (more.length >= 3) { $('rail').innerHTML = more.map(cardHtml).join(''); $('moreSec').hidden = false; }
     return items;
   } catch (e) {
     grid.innerHTML = '<div class="tp-empty">Could not load products. Please refresh.</div>';
     return null;
   }
 }
+/* big category tiles: first product photo of each category */
+async function loadTiles(cats) {
+  if (!cats || !cats.length) return;
+  const got = await Promise.all(cats.slice(0, 6).map(async (c) => {
+    try { const d = await getJSON('get_products.php?category=' + encodeURIComponent(c.category) + '&page=1'); const p = (d.success ? d.products || [] : []).find(x => x.image); return { c, p }; }
+    catch (e) { return { c, p: null }; }
+  }));
+  const ok = got.filter(g => g.p);
+  if (!ok.length) return;
+  $('tiles').innerHTML = ok.map(g => `<a class="tp-tile" href="products.html?category=${encodeURIComponent(g.c.category)}"><img src="${esc(g.p.image)}" alt="" loading="lazy" onerror="this.style.opacity=0"><span class="tp-tile-ic">${catIcon(g.c.category)}</span><span class="tp-tile-l"><b>${esc(g.c.category)}</b><em>Shop now ${ARROW}</em></span></a>`).join('');
+  $('tilesSec').hidden = false;
+}
 
-Promise.all([loadCats(), loadProducts()]).then(([cats, items]) => buildHero(cats, items));
+Promise.all([loadCats(), loadProducts()]).then(([cats, items]) => { buildHero(cats, items); loadTiles(cats); });
 </script>
 </body>
 </html>

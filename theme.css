@@ -141,3 +141,44 @@ body.tp {
 .tp-trust-i svg { width: 26px; height: 26px; color: var(--red); margin-bottom: 4px; }
 .tp-trust-i b { font-size: 13px; font-weight: 800; line-height: 1.15; }
 .tp-trust-i span { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+
+/* ---------- category tiles ---------- */
+.tp-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .tp-tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 1000px) { .tp-tiles { grid-template-columns: repeat(4, 1fr); } }
+.tp-tile { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #F3EEE1; text-decoration: none; color: #fff; box-shadow: 0 10px 24px rgba(60,40,10,.12); isolation: isolate; }
+.tp-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; z-index: -2; }
+.tp-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(20,4,6,.82)); }
+.tp-tile:hover img { transform: scale(1.06); }
+.tp-tile-ic { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--red); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.22); }
+.tp-tile-ic .cat-ic { width: 22px; height: 22px; }
+.tp-tile-l { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 2px; }
+.tp-tile-l b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.tp-tile-l em { font-style: normal; font-size: 12.5px; font-weight: 700; opacity: .92; display: inline-flex; align-items: center; gap: 5px; }
+.tp-tile-l em svg { width: 14px; height: 14px; }
+.tp-tile:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* ---------- horizontal rail ---------- */
+.tp-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 14px; margin: 0 -18px; padding-left: 18px; padding-right: 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tp-rail::-webkit-scrollbar { display: none; }
+.tp-rail .tp-card { flex: 0 0 min(62vw, 230px); scroll-snap-align: start; }
+@media (min-width: 1120px) { .tp-rail { margin: 0; padding-left: 2px; } }
+
+/* ---------- how it works ---------- */
+.tp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 760px) { .tp-steps { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.tp-steps li { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: 0 2px 4px rgba(60,40,10,.04), 0 8px 20px rgba(60,40,10,.06); }
+.tp-steps .n { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 18px; display: grid; place-items: center; box-shadow: 0 8px 16px rgba(200,35,44,.35); }
+.tp-steps b { display: block; font-size: 16px; font-weight: 800; }
+.tp-steps p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+
+/* ---------- FAQ ---------- */
+.tp-faq { display: grid; gap: 10px; }
+.tp-faq details { background: #fff; border-radius: 18px; padding: 0 16px; box-shadow: 0 2px 4px rgba(60,40,10,.04), 0 8px 20px rgba(60,40,10,.06); }
+.tp-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; font-weight: 800; font-size: 15.5px; min-height: 52px; }
+.tp-faq summary::-webkit-details-marker { display: none; }
+.tp-faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FFF1EC; color: var(--red); display: grid; place-items: center; font-size: 20px; font-weight: 700; transition: transform .2s; }
+.tp-faq details[open] summary::after { content: "\2212"; background: var(--red); color: #fff; }
+.tp-faq p { margin: 0 0 16px; color: #4A4A4A; font-size: 14.5px; line-height: 1.55; }
+.tp-faq summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 12px; }
+.tp-sec[hidden] { display: none; }

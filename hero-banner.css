@@ -94,3 +94,30 @@
 @media (prefers-reduced-motion: reduce) { .bf-stamp { animation: none; } }
 .hb-mini.a .hb-chip { left: 8px; right: auto; transform: none; }
 .hb-mini.b .hb-chip { right: 8px; left: auto; transform: none; }
+
+/* =========================================================
+   v2: whole background word always visible; phone and desktop laid out separately
+   ========================================================= */
+.hb-word, .t-bf .hb-word { left: 50%; right: auto; top: 41%; bottom: auto; transform: translateX(-50%); width: max-content; max-width: 100%; text-align: center; opacity: .10; line-height: .78; font-size: min(calc(124vw / var(--wl, 8)), 190px); letter-spacing: -.03em; }
+.t-bf .hb-word { opacity: .08; }
+/* phone */
+.hb-slide { min-height: 540px; padding: 26px 20px 62px; gap: 0; }
+.hb-art { min-height: 290px; align-self: end; }
+.hb-main { width: min(56vw, 240px); }
+.hb-mini { width: min(29vw, 120px); }
+.hb-mini.a { left: calc(50% - min(56vw, 240px) / 2 - min(23vw, 92px)); }
+.hb-mini.b { left: calc(50% + min(56vw, 240px) / 2 - min(9vw, 34px)); }
+.hb-count { display: none; }
+.hb-copy h2 { font-size: clamp(32px, 9vw, 46px); }
+/* desktop */
+@media (min-width: 760px) {
+  .hb-slide { min-height: 500px; padding: 40px 56px 64px; }
+  .hb-word, .t-bf .hb-word { left: 52px; right: auto; transform: none; top: auto; bottom: 7%; max-width: 46%; text-align: left; font-size: min(calc(560px / var(--wl, 8)), 150px); }
+  .hb-art { min-height: 400px; align-self: stretch; }
+  .hb-main { width: min(24vw, 270px); }
+  .hb-mini { width: min(13vw, 140px); }
+  .hb-mini.a { left: calc(50% - min(24vw, 270px) / 2 - min(11vw, 120px)); }
+  .hb-mini.b { left: calc(50% + min(24vw, 270px) / 2 - min(3vw, 30px)); }
+  .hb-count { display: block; }
+  .hb-copy h2 { font-size: clamp(44px, 5.2vw, 64px); }
+}
