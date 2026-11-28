@@ -13,6 +13,7 @@
 <script src="cat-icons.js?v=1"></script>
 <link rel="stylesheet" href="theme.css?v=20261116-icons2">
 <link rel="stylesheet" href="hero-banner.css?v=20261128-bf2">
+<link rel="stylesheet" href="wa-cta.css?v=20261128-wa2">
 <meta name="build" content="hero-slider-2026-11-16">
 </head>
 <body class="tp">
@@ -53,6 +54,12 @@
   <a class="tp-cat" href="products.html"><div class="tp-cat-c"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></div>New</a>
 </nav>
 
+<section class="tp-trust" aria-label="Why shop with us">
+  <div class="tp-trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>100% genuine</b><span>Brands you trust</span></div>
+  <div class="tp-trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><b>Pan India</b><span>Delivery</span></div>
+  <div class="tp-trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><b>WhatsApp</b><span>Quick support</span></div>
+</section>
+
 <section class="tp-sec" aria-labelledby="bsH">
   <div class="tp-sec-head"><h2 id="bsH">Bestsellers</h2><a href="products.html">See all</a></div>
   <div class="tp-grid" id="grid">
@@ -77,6 +84,8 @@
     <p>&copy; 2026, 3rd Party</p>
   </div>
 </footer>
+
+<a class="wa-fab" href="https://wa.me/919574442073?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20products" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4.1c1.7.7 2.4.8 3.3.7a2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></i><span>Ask us</span></a>
 
 <div class="tp-ov" id="ov"></div>
 <aside class="tp-drawer" id="drawer" aria-label="Menu">
@@ -302,7 +311,7 @@ async function loadProducts() {
           <div class="tp-card-img"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.opacity=0"></div>
           <div class="tp-card-name">${esc(p.name)}</div>
         </a>
-        <a class="tp-wa" href="${waLink(p)}" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp about ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.300.7a2.800 2.800 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.2-.2-.5-.3z"/></svg><span>Ask us on WhatsApp</span></a>
+        <a class="wa-cta" href="${waLink(p)}" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp about ${esc(p.name)}">${waCtaInner()}</a>
       </div>`).join('');
     return items;
   } catch (e) {

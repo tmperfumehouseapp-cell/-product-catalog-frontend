@@ -124,12 +124,6 @@ body.tp {
 @media (max-width: 380px) { .tp-cta { padding: 14px 20px; font-size: 15px; } .tp-hero-foot strong { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* ---------- green WhatsApp button (replaces the price) ---------- */
-.tp-wa { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; background: #25D366; color: #fff; text-decoration: none; font: 800 14px var(--font); padding: 12px 10px; border-radius: 999px; box-shadow: 0 6px 16px rgba(37,211,102,.38); text-align: center; line-height: 1.15; animation: tpwapop 2.8s ease-in-out infinite; }
-.tp-wa svg { flex: none; width: 18px; height: 18px; }
-.tp-wa:hover { background: #1EBE5A; }
-.tp-wa:focus-visible { outline: 3px solid #0B6B3A; outline-offset: 2px; }
-@keyframes tpwapop { 0%, 82%, 100% { transform: scale(1); } 90% { transform: scale(1.045); } }
 
 /* ---------- category icons: red line icons in white rings ---------- */
 .tp-cat-c { color: var(--red); }
@@ -139,3 +133,11 @@ body.tp {
 .tp-drawer nav a i { width: 44px; height: 44px; color: var(--red); }
 .tp-drawer nav a i .cat-ic { width: 24px; height: 24px; }
 .tp-drawer nav a:hover i { background: var(--red); color: #fff; }
+
+/* ---------- trust strip ---------- */
+.tp-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 1092px; margin: 22px 14px 0; }
+@media (min-width: 1120px) { .tp-trust { margin-left: auto; margin-right: auto; } }
+.tp-trust-i { background: #fff; border-radius: 18px; padding: 12px 8px; text-align: center; box-shadow: 0 2px 4px rgba(60,40,10,.04), 0 8px 20px rgba(60,40,10,.06); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tp-trust-i svg { width: 26px; height: 26px; color: var(--red); margin-bottom: 4px; }
+.tp-trust-i b { font-size: 13px; font-weight: 800; line-height: 1.15; }
+.tp-trust-i span { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
