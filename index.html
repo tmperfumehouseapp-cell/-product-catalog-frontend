@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="cat-icons.js?v=1"></script>
 <link rel="stylesheet" href="theme.css?v=20261116-icons2">
-<link rel="stylesheet" href="hero-banner.css?v=20261116-adm1">
+<link rel="stylesheet" href="hero-banner.css?v=20261128-bf2">
 <meta name="build" content="hero-slider-2026-11-16">
 </head>
 <body class="tp">
@@ -213,11 +213,53 @@ function adminSlideHtml(s, i, total) {
   </article>`;
 }
 const rank = (n) => { const i = COPY.findIndex(c => c.re.test(n)); return i < 0 ? 99 : i; };
+/* ---------- BLACK FRIDAY banner (first slide). Change the words here, or set on: false to remove it. ---------- */
+const BF = {
+  on: true,
+  eyebrow: 'Black Friday Sale',
+  line1: 'BLACK',
+  line2: 'FRIDAY',
+  title: 'The biggest deals of the year.',
+  sub: 'Watches, perfumes, shades and more. Message us on WhatsApp to get your Black Friday deal.',
+  cta: 'Shop the sale', ctaLink: 'products.html',
+  wa: 'Get my deal', waText: 'Hi, I want the Black Friday deal'
+};
+async function bfItems(cats, fallback) {
+  const want = [/watch/i, /perfume|fragrance|attar/i, /shade|sun|glass/i], out = [];
+  for (const re of want) {
+    const c = (cats || []).find(x => re.test(x.category));
+    if (!c) continue;
+    try {
+      const d = await getJSON('get_products.php?category=' + encodeURIComponent(c.category) + '&page=1');
+      const p = (d.success ? d.products || [] : []).find(x => x.image);
+      if (p) out.push({ label: c.category, p });
+    } catch (e) {}
+  }
+  for (const p of (fallback || [])) { if (out.length >= 3) break; if (p.image && !out.some(o => o.p.id === p.id)) out.push({ label: p.category || 'New', p }); }
+  return out.slice(0, 3);
+}
+function bfSlideHtml(items, total) {
+  const card = (it, cls) => it ? `<a class="${cls}" href="product.html?id=${encodeURIComponent(it.p.id)}" tabindex="${cls === 'hb-main' ? 0 : -1}"><img src="${esc(it.p.image)}" alt="${esc(it.p.name)}" onerror="this.style.opacity=0"><span class="hb-chip">${esc(it.label)}</span></a>` : '';
+  const wa = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(BF.waText);
+  return `<article class="hb-slide t-bf on" aria-label="1 of ${total}">
+    <div class="hb-word" aria-hidden="true">SALE</div>
+    <div class="hb-copy">
+      <span class="hb-eyebrow">${esc(BF.eyebrow)}</span>
+      <h2 class="bf-h"><span class="bf-l1">${esc(BF.line1)}</span><span class="bf-l2">${esc(BF.line2)}</span></h2>
+      <p>${esc(BF.title)} ${esc(BF.sub)}</p>
+      <div class="hb-actions"><a class="hb-cta" href="${esc(BF.ctaLink)}">${esc(BF.cta)} ${ARROW}</a><a class="hb-cta ghost" href="${wa}" target="_blank" rel="noopener">${esc(BF.wa)}</a></div>
+    </div>
+    <div class="hb-art bf"><span class="bf-stamp" aria-hidden="true">SALE</span>${card(items[0], 'hb-main')}${card(items[1], 'hb-mini a')}${card(items[2], 'hb-mini b')}</div>
+  </article>`;
+}
 async function buildHero(cats, fallback) {
+  const bfItemsList = BF.on ? await bfItems(cats, fallback) : [];
+  const useBf = BF.on && bfItemsList.length > 0, off = useBf ? 1 : 0;
+  const put = (html, n) => { hbTrack.innerHTML = (useBf ? bfSlideHtml(bfItemsList, n + off) : '') + html; hbStart(n + off); };
   try { // 1) slides you made in Admin > Hero Slider
     const d = await getJSON('get_hero_slides.php');
     const mine = (d.success && Array.isArray(d.slides) ? d.slides : []).filter(s => s && s.headline);
-    if (mine.length) { hbTrack.innerHTML = mine.map((s, i) => adminSlideHtml(s, i, mine.length)).join(''); hbStart(mine.length); return; }
+    if (mine.length) { put(mine.map((s, i) => adminSlideHtml(s, i + off, mine.length + off).replace('hb-slide ' , 'hb-slide ')).join(''), mine.length); return; }
   } catch (e) {}
   try { // 2) no slides yet: build one per collection
     const picks = (cats || []).slice().sort((a, b) => rank(a.category) - rank(b.category)).slice(0, 4);
@@ -226,11 +268,10 @@ async function buildHero(cats, fallback) {
       catch (e) { return { c, items: [] }; }
     }));
     const ok = got.filter(g => g.items.length);
-    if (ok.length) { hbTrack.innerHTML = ok.map((g, i) => slideHtml(g.c, g.items, i, ok.length)).join(''); hbStart(ok.length); return; }
+    if (ok.length) { put(ok.map((g, i) => slideHtml(g.c, g.items, i + off, ok.length + off)).join(''), ok.length); return; }
   } catch (e) {}
   if (fallback && fallback.length) { // no categories: one slide from the newest products
-    hbTrack.innerHTML = slideHtml({ category: 'New arrivals' }, fallback.filter(p => p.image).slice(0, 3), 0, 1);
-    hbStart(1);
+    put(slideHtml({ category: 'New arrivals' }, fallback.filter(p => p.image).slice(0, 3), off, 1 + off), 1);
   }
 }
 
